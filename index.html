@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>Garabato</title><meta name="description" content="Dibuja y adivina con tus amigos. Sin cuentas.">
+<meta property="og:title" content="Garabato"><meta property="og:description" content="Te invitaron a dibujar y adivinar. Entra sin cuenta.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffd21f'/%3E%3Cpath d='M6 21c4-14 8-14 8-6s4 8 6 1 5-4 6 2' fill='none' stroke='%231b1b3a' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" integrity="sha384-nlUQ8ZqCbvStErob+biJNzSgltf6urV3VGqhfIfzhmg9RXmpeRm76ELw0pYnKlTR" crossorigin="anonymous"></script></head>
+<body>
+<main id="inicio" class="pant">
+  <h1>Garabato<svg viewBox="0 0 300 24" aria-hidden="true"><path d="M4 15C40 2 52 24 86 12s44 8 78-1 46 9 76 0 36 2 56-3"/></svg></h1>
+  <p id="lema">Uno dibuja, los demás adivinan.</p>
+  <form id="fInicio">
+    <div id="caraCaja"><canvas id="cara" width="200" height="200" aria-label="Dibuja tu cara"></canvas><span id="caraT">Dibuja tu cara aquí</span><button type="button" id="caraB">Borrar</button></div>
+    <div class="col"><label for="nombre">Tu nombre</label><input id="nombre" maxlength="16" autocomplete="off" required>
+      <button class="fuerte" id="crear">Crear sala</button>
+      <div id="conCodigo"><label for="codigo">¿Te dieron un código?</label><div class="fila"><input id="codigo" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" id="unir">Entrar</button></div></div></div>
+  </form>
+  <p id="error" role="alert"></p>
+</main>
+
+<main id="sala" class="pant" hidden>
+  <h2>Sala <span id="salaC"></span></h2>
+  <div class="fila" id="invita"><input id="enlace" readonly aria-label="Enlace para invitar"><button class="fuerte" id="copiar">Copiar enlace</button></div>
+  <div id="salaJ"></div>
+  <form id="ajustes"><fieldset><legend>Rondas</legend><div class="seg" data-k="rondas"><button type="button" data-v="1">1</button><button type="button" data-v="2" aria-pressed="true">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></fieldset>
+    <fieldset><legend>Tiempo para dibujar</legend><div class="seg" data-k="seg"><button type="button" data-v="50">50 s</button><button type="button" data-v="80" aria-pressed="true">80 s</button><button type="button" data-v="120">120 s</button></div></fieldset>
+    <details><summary>Agregar palabras propias</summary><textarea id="propias" rows="3" placeholder="Separadas por comas: el carro de Juan, la abuela, el viaje a Cartagena" aria-label="Palabras propias"></textarea></details>
+    <button class="fuerte" id="empezar">Empezar</button><p class="nota">Tu pestaña es la sala: si la cierras, se acaba la partida.</p></form>
+  <p id="esperando" hidden>Esperando a que empiece el anfitrión.</p>
+</main>
+
+<main id="juego" hidden>
+  <header><span id="ronda"></span><b id="palabra" aria-live="polite"></b><span id="reloj" role="timer"></span><button id="son" aria-label="Sonido" aria-pressed="true"></button></header>
+  <ul id="lista"></ul>
+  <section id="centro"><div id="marco"><canvas id="lienzo" aria-label="Dibujo"></canvas><div id="capa" hidden></div></div>
+    <div id="utiles" hidden><div id="colores" role="group" aria-label="Color"></div><div id="grosores" role="group" aria-label="Grosor"></div><div class="fila"><button data-h="pincel" aria-pressed="true">Pincel</button><button data-h="relleno">Rellenar</button><button id="deshacer">Deshacer</button><button id="limpiar">Borrar todo</button></div></div></section>
+  <section id="charla"><div id="mensajes" role="log"></div><form id="fChat"><input id="tx" maxlength="80" autocomplete="off" enterkeyhint="send" aria-label="Escribe tu respuesta"><button class="fuerte">Enviar</button></form></section>
+</main>
+
+<main id="final" class="pant" hidden><h2 id="gana"></h2><ol id="podio"></ol><button class="fuerte" id="otra">Jugar otra</button><p id="otraE">El anfitrión puede empezar otra.</p><h3 id="galT">Los dibujos</h3><div id="galeria"></div></main>
+<div id="corte" role="alert" hidden></div>
+<script src="palabras.js"></script><script src="juego.js"></script><script src="lienzo.js"></script><script src="red.js"></script><script src="app.js"></script>
+</body></html>
